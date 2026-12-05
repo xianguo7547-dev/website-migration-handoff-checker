@@ -42,3 +42,7 @@ The updated checker passed the original 12 tests and 6 separate self-redirect re
 - The self-redirect check is a case-sensitive string comparison after trimming only; it does not normalize URLs or detect equivalent URL spellings, multi-hop loops, or other redirect problems.
 - References are nonblank strings only. The program does not open them, verify identities, approvals or evidence, test URLs, inspect redirect status codes or chains, compare targets against destinations, assess completeness, or detect every contradictory decision. An excluded check may produce a review-ready result without testing it. A human must validate the scope, source coverage, decisions, actual staging/live behavior, and sign-off.
 - This is an illustrative offline tool, not a substitute for backup, launch planning, legal/accessibility review, or project-specific quality assurance.
+
+## Feedback
+
+Tried the sample or found the instructions unclear? [Open a public issue](https://github.com/xianguo7547-dev/website-migration-handoff-checker/issues) with the step, what you expected, and what happened. GitHub sign-in is required to post. Please use fictional examples only; do not include credentials, personal information, private URLs, project files, or confidential evidence.
