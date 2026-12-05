@@ -8,6 +8,7 @@ This is a small, fictional sample for a site owner, content lead, or migration c
 - `migration-example.json`: fictional three-page inventory with deliberately unfinished work.
 - `test_migration_handoff.py` and `run_migration_tests.py`: offline test suite and runner.
 - `test_self_redirect.py`: separate regression tests; keep it alongside the checker and `test_migration_handoff.py`.
+- `test_json_constants.py`: regression tests for strict JSON numeric constants; keep it alongside the checker.
 - Python 3 is required. Run commands from the directory containing the files.
 
 ## Try the sample
@@ -18,14 +19,15 @@ python3 migration_handoff.py migration-example.json
 
 The output is JSON. In our isolated run the fictional input was valid but not ready for review, with seven blockers: the third source had a pending disposition and pending old-URL action; internal links, staging old URLs, and both live checks were not checked; and staging destinations failed. Exit code 1 is expected for this sample. This run is not evidence of a real site's condition.
 
-To run both included test groups:
+To run all three included test groups:
 
 ```text
 python3 run_migration_tests.py
 python3 test_self_redirect.py
+python3 test_json_constants.py
 ```
 
-The updated checker passed the original 12 tests and 6 separate self-redirect regression tests in an isolated execution environment. The tests cover selected behavior, not every possible input or real-world migration.
+The updated checker passed the original 12 tests, 6 separate self-redirect tests, and 2 strict-JSON tests in isolated execution. The strict-JSON regression checks rejection of `NaN`, `Infinity`, and `-Infinity`, including in an ignored field. The tests cover selected behavior, not every possible input or real-world migration.
 
 ## Prepare a handoff
 
