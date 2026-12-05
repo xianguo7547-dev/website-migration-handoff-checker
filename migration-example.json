@@ -1,0 +1,16 @@
+{
+  "snapshot_ref": "fictional inventory 2026-01",
+  "sources": [
+    {"id": "M-01", "source_url": "/visit", "decision": "combine", "destination": "/appointments", "decision_approval_ref": "fictional approval D-01", "old_url_action": "redirect", "old_url_target": "/appointments", "old_url_approval_ref": "fictional approval D-03"},
+    {"id": "M-02", "source_url": "/hours", "decision": "combine", "destination": "/appointments", "decision_approval_ref": "fictional approval D-01", "old_url_action": "redirect", "old_url_target": "/appointments", "old_url_approval_ref": "fictional approval D-03"},
+    {"id": "M-03", "source_url": "/old-faq", "decision": "pending", "old_url_action": "pending"}
+  ],
+  "checks": {
+    "inventory": {"status": "pass", "evidence_ref": "fictional inventory review"},
+    "internal_links": {"status": "not_checked"},
+    "destination_staging": {"status": "fail"},
+    "old_url_staging": {"status": "not_checked"},
+    "destination_live": {"status": "not_checked"},
+    "old_url_live": {"status": "not_checked"}
+  }
+}
