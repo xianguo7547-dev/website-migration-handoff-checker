@@ -79,13 +79,16 @@ def evaluate(data):
             blockers.append(f'{name}: {status}')
     return {'valid': not errors, 'ready_for_review': not errors and not blockers, 'source_count': len(sources), 'errors': errors, 'blockers': blockers, 'scope_note': 'References and declarations are not independently verified; no website is accessed. Ready means ready for human review, not completed, accepted, or certified.'}
 
+def reject_json_constant(token):
+    raise ValueError(f'non-standard JSON constant: {token}')
+
 def main():
     if len(sys.argv) != 2:
         print('Usage: python migration_handoff.py INPUT.json', file=sys.stderr)
         return 2
     try:
         with open(sys.argv[1], encoding='utf-8') as file:
-            data = json.load(file)
+            data = json.load(file, parse_constant=reject_json_constant)
         result = evaluate(data)
     except (OSError, ValueError) as exc:
         print(f'Input error: {exc}', file=sys.stderr)
